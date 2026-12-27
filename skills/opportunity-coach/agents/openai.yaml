@@ -1,4 +1,0 @@
-interface:
-  display_name: "Opportunity Coach"
-  short_description: "Research events and sharpen applications through interviews"
-  default_prompt: "Use $opportunity-coach to research this opportunity, audit my recent work, and help me improve each application response."

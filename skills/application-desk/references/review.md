@@ -15,6 +15,10 @@
 
 Use the actual form to override these defaults. For one applicant applying in multiple roles, reframe separately. A delegate might explain what they need to learn from a city planner. A panelist on the same topic should bring a case city planners can interrogate.
 
+## Admissions review
+
+Use the relevant [undergraduate](undergraduate.md) or [graduate](graduate.md) guide for the field. Evaluate a shared essay for the person and prompt, reserving institutional specificity for school-specific writing. For research work, consider question, method, feasibility and intellectual ownership. For professional programs, probe decisions, consequences and readiness. For short factual entries, check clarity, role and accuracy rather than assigning a literary score. For a full cycle, report the top risk for each school separately from the writing scores.
+
 ## Score with evidence
 
 Use the official scoring rubric if one is published. Preserve its weights and explain any conversion to ten points. Otherwise award **0, 1 or 2 points** on each dimension below. Zero means missing or contradicted, one means present but thin or generic, two means convincing and supported. Judge proportionally to the prompt and space available.

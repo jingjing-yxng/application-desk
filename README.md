@@ -1,39 +1,55 @@
-# Opportunity Coach
+# Application Desk
 
-Turn an event link and evidence of your work into a focused application. Use the same files in T3 Code, Codex or another assistant that can read Markdown. The skill is a set of instructions, with no model-specific API or service to run.
+Use this project with T3 Code, Codex or another assistant that reads Markdown. Open the checkout and give it the goal in plain language.
 
-## Start a session
+> Read AGENTS.md and help me apply to [school, program or event]. Here's the link.
 
-Open the checkout as a project. Paste this into your model, replacing the brackets.
+## What happens first
 
-> Read AGENTS.md and use Opportunity Coach for [event URL] as a [role]. Review my recent work and the evidence about past selections. Recommend the strongest angle and what to leave out. Map the prompts before writing. Score each answer out of 10, interview me about the weakest parts, and revise the full set after I answer. Follow the organizer's application rules.
+**First application.** The assistant asks for missing sources in one short message. For a conference it might ask for your latest résumé, LinkedIn and relevant GitHub or portfolio. For college it starts with your school list, entry year, studies and activities. For graduate study it asks about your degree, CV and academic or professional direction. Send whatever you have. A few rough notes are fine.
 
-If you have an existing draft, ask for a review first. For a speaker proposal, provide the intended audience and any session length. If you have only a link, the assistant can start there and request missing evidence. Access to browsers, personal files and connectors depends on your model and permissions.
+**Next application.** When the assistant has the links from your previous conversation or private memory, it reuses them and asks only what may have changed. A typical check is “Is your résumé still current? Does GitHub reflect your latest projects?” If you already supplied the updates, it goes straight to work.
 
-## Give it your background once
+There is no applicant database or personal setup file. A new session, even with the same model, may lack earlier messages or attachments. Stay in the same chat to preserve context, or ask the host to remember stable links if it supports private memory. In a fresh chat the assistant requests only the missing information. A different applicant should start a separate conversation.
 
-1. Work in a personal checkout. Copy [the optional template](skills/opportunity-coach/assets/applicant-template.md) to `private/applicant.md`, or ask your model to build that file from a résumé, selected work and your corrections. Leave unknown fields blank.
-2. Keep application-specific work in a separate directory such as `private/repair-week/`. To switch models, ask the first model to save a short `handoff.md` there with the sources, constraints, approved framing, open questions and latest version. Tell the next model to read that file. Do not use one person's profile for someone else.
-3. Git ignores these local files. They stay on this machine and do not appear on a fresh clone or separate worktree. Check the directory before switching. Git exclusions do not prevent a model from reading data. Choose what to share with each provider and avoid sensitive third-party details.
+## Choose your path
 
-## How it works
+| Application | What the assistant works through |
+|---|---|
+| [First-year and Common App](skills/application-desk/references/undergraduate.md) | School list, shared essay, supplements, activity descriptions, honors, course history, recommendations and interviews |
+| [Transfer or returning student](skills/application-desk/references/undergraduate.md) | Enrollment history, route eligibility, credits, prerequisites, reasons for changing schools and program fit |
+| [Master's, MBA and professional programs](skills/application-desk/references/graduate.md) | Readiness, career goals, statement of purpose, personal history, CV, work samples, references and interviews |
+| [PhD and research degrees](skills/application-desk/references/graduate.md) | Research direction, prior contributions, faculty and supervisor fit, proposal, methods, funding and outreach rules |
+| [Scholarships and admissions planning](skills/application-desk/references/admissions.md) | School comparison, funding, timing, supporting documents and a final check for each recipient |
+| [Conferences, panels and fellowships](skills/application-desk/references/research.md) | Selection criteria, previous cohorts, professional work, distinct contributions, pitches and video scripts |
 
-[SKILL.md](skills/opportunity-coach/SKILL.md) is the single source of workflow instructions. [Research](skills/opportunity-coach/references/research.md) distinguishes official criteria from evidence about past participants. [Review](skills/opportunity-coach/references/review.md) explains the interview, scoring and response formats. The 9/10 target measures editorial quality. It cannot predict admission.
+For multi-school work, ask for a table of requirements, deadlines, sources and next steps. The assistant distinguishes shared writing from each destination's requirements. It checks current authorship rules before drafting. It can give feedback or interview you when the writing must be yours.
 
-For example, if someone says they hope to learn from a panel, a useful follow-up asks which decision at work could change after that conversation. A convincing answer might identify an unresolved decision, a stakeholder the applicant hasn't heard from, and what they would do with the information. Nothing is submitted automatically.
+## Sample requests
 
-## Use only the skill
+> I’m applying to four colleges through Common App. Map what they share and what each one asks for separately. Interview me about gaps before we work on my essays.
 
-Copy the entire [opportunity-coach directory](skills/opportunity-coach/SKILL.md) containing SKILL.md, agents, references, assets and scripts into your assistant's skill directory. Alternatively, point the assistant at SKILL.md directly. In a standalone setup explicitly point it at your personal profile outside the distribution. For models with no filesystem, supply the skill and the relevant reference documents along with selected applicant evidence.
+> Compare these two master's programs and this PhD. Check prerequisites, faculty availability and funding deadlines. Tell me what I need to verify before contacting anyone.
 
-## Optional local checks
+> Review my existing panel proposal. Show me what is missing, ask for the strongest example and give me the full revised set once I answer.
+
+[The review guide](skills/application-desk/references/review.md) sets a 9/10 editorial target for substantive responses. Scores measure the writing. They cannot predict admission or clear a missing requirement.
+
+## Use with other models
+
+Point a model at [SKILL.md](skills/application-desk/SKILL.md) or copy the entire `skills/application-desk/` directory into a supported skills directory. Where supported, invoke `$application-desk`. If the model cannot open files, provide the skill and the relevant guides in the chat. Browser access, memory and connectors depend on the host.
+
+Nothing is submitted automatically. If you request saved drafts, use a private location such as `private/event-name/`. Git ignores this folder. Anyone with filesystem access may still read it.
+
+## Local checks
 
 With Python 3.9 or newer, run these from the repo root. The measurement tool reads only the response body from standard input. Exit codes are 0 for within limit, 1 for over limit and 2 for invalid input.
 
 ```sh
 python3 -B tests/smoke.py
-python3 skills/opportunity-coach/scripts/measure.py --limit 200 < private/essay.txt
-python3 skills/opportunity-coach/scripts/measure.py --unit seconds --limit 60 --wpm 125 < private/video.txt
+python3 skills/application-desk/scripts/measure.py --limit 200 < private/essay.txt
+python3 skills/application-desk/scripts/measure.py --unit characters --limit 150 < private/activity.txt
+python3 skills/application-desk/scripts/measure.py --unit seconds --limit 60 --wpm 125 < private/video.txt
 ```
 
 Counts use whitespace-separated words and Unicode characters including internal spaces. Speaking times exclude pauses. Verify exact form counts and recordings before submission.

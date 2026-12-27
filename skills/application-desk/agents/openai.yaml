@@ -1,0 +1,4 @@
+interface:
+  display_name: "Application Desk"
+  short_description: "Plan, research and review school and event applications"
+  default_prompt: "Use $application-desk to help me apply, checking what you already know before asking for any missing materials."
