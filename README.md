@@ -1,6 +1,30 @@
 # Application Desk
 
-Use this project with T3 Code, Codex or another assistant that reads Markdown. Open the checkout and give it the goal in plain language.
+A skill that helps you apply to colleges, graduate programs, scholarships, conferences, panels and fellowships. Give your AI assistant the link to what you're applying for. It asks for your résumé and links, researches what the selectors want, interviews you about the gaps, then scores your answers and helps you revise them. It never submits anything for you.
+
+## Install
+
+**Claude Code**
+
+```sh
+git clone https://github.com/jingjing-yxng/application-desk.git
+mkdir -p ~/.claude/skills
+cp -r application-desk/skills/application-desk ~/.claude/skills/
+```
+
+**Codex**
+
+```sh
+git clone https://github.com/jingjing-yxng/application-desk.git
+mkdir -p ~/.codex/skills
+cp -r application-desk/skills/application-desk ~/.codex/skills/
+```
+
+Start a new session and ask in plain language:
+
+> Help me apply to [school, program or event]. Here's the link.
+
+**Without installing.** Open the cloned folder in T3 Code, Codex or another assistant that reads Markdown, and say:
 
 > Read AGENTS.md and help me apply to [school, program or event]. Here's the link.
 
@@ -55,3 +79,7 @@ python3 skills/application-desk/scripts/measure.py --unit seconds --limit 60 --w
 Counts use whitespace-separated words and Unicode characters including internal spaces. Speaking times exclude pauses. Verify exact form counts and recordings before submission.
 
 To compare model behavior, try the [fictional interview scenarios](tests/scenarios.md) in separate chats.
+
+## License
+
+[MIT](LICENSE)
