@@ -1,0 +1,15 @@
+# Keep applicant data and generated material out of version control.
+/private/
+/applications/
+/profiles/
+/drafts/
+/uploads/
+/outputs/
+/work/
+.env
+.env.*
+*.local.*
+*.log
+.DS_Store
+__pycache__/
+*.pyc
